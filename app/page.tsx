@@ -1,97 +1,46 @@
 import Link from "next/link";
+import { Cormorant_Garamond } from "next/font/google";
 
-const vibes = [
-  {
-    emoji: "🌧️",
-    name: "Rainy Day",
-    description: "Something warm, cozy, and comforting.",
-  },
-  {
-    emoji: "📚",
-    name: "Study Session",
-    description: "Focus fuel for getting things done.",
-  },
-  {
-    emoji: "🌷",
-    name: "Soft & Dreamy",
-    description: "Sweet, gentle, and a little dreamy.",
-  },
-  {
-    emoji: "🎬",
-    name: "Main Character",
-    description: "A drink that deserves its own scene.",
-  },
-  {
-    emoji: "🌙",
-    name: "Late Night",
-    description: "For slow evenings and quiet moments.",
-  },
-  {
-    emoji: "⚡",
-    name: "I Need Energy",
-    description: "When you need a little extra kick.",
-  },
-];
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+});
 
-export default function HomePage() {
+export default function Home() {
   return (
-    <main className="flex-1 px-6 py-20">
-      <section className="mx-auto max-w-3xl text-center">
-        <p className="mb-4 text-sm font-medium uppercase tracking-[0.25em] text-coffee">
-          Main Character Café
+    <main
+      className="relative flex min-h-[calc(100svh-72px)] items-center justify-center bg-cover bg-no-repeat bg-[center_65%] px-6"
+      style={{
+        backgroundImage: `
+          linear-gradient(
+            rgba(35, 23, 16, 0.35),
+            rgba(35, 23, 16, 0.45)
+          ),
+          url('https://images.unsplash.com/photo-1748990433850-ea9cac7783f5?auto=format&fit=crop&w=2400&q=85')
+        `,
+      }}
+    >
+      <section
+        className={`relative z-10 mx-auto max-w-4xl text-center ${cormorant.className}`}
+      >
+        <p className="mb-5 text-sm uppercase tracking-[0.35em] text-[#E4C99F]">
+          A little café, a little magic
         </p>
 
-        <h1 className="text-5xl font-semibold tracking-tight text-foreground sm:text-6xl">
-          Coffee for whatever chapter you're in.
+        <h1 className="text-6xl font-light leading-tight text-[#F8F1E7] sm:text-7xl md:text-8xl">
+          Main Character Café
         </h1>
 
-        <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-foreground/70">
-          Find a drink that matches your mood, your moment, and your main
-          character energy.
+        <p className="mx-auto mt-6 max-w-xl text-xl italic leading-relaxed text-[#F8F1E7] sm:text-2xl">
+          Find your vibe, one cup at a time.
         </p>
 
         <Link
           href="/vibe"
-          className="mt-8 inline-flex rounded-full bg-coffee px-7 py-3 text-sm font-semibold text-cream transition hover:-translate-y-0.5 hover:opacity-90"
+          className="mt-10 inline-flex items-center rounded-full bg-[#D8C19B] px-9 py-4 text-sm font-medium tracking-wide text-[#4B3525] transition duration-300 hover:-translate-y-1 hover:bg-[#F8F1E7]"
         >
-          Find Your Vibe →
+          Explore Your Vibe →
         </Link>
-      </section>
-
-      <section className="mx-auto mt-24 max-w-6xl">
-        <div className="mb-10 text-center">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-coffee">
-            Pick your mood
-          </p>
-
-          <h2 className="mt-3 text-3xl font-semibold text-foreground">
-            What chapter are you in?
-          </h2>
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {vibes.map((vibe) => (
-            <Link
-              key={vibe.name}
-              href="/vibe"
-              className="group rounded-3xl border border-coffee/10 bg-cream p-6 text-center transition hover:-translate-y-1 hover:shadow-lg"
-            >
-              <div className="text-4xl">{vibe.emoji}</div>
-
-              <h3 className="mt-5 text-xl font-semibold text-foreground">
-                {vibe.name}
-              </h3>
-
-              <p className="mt-2 text-sm leading-6 text-foreground/65">
-                {vibe.description}
-              </p>
-
-              <span className="mt-5 inline-block text-sm font-semibold text-coffee opacity-0 transition group-hover:opacity-100">
-                Explore →
-              </span>
-            </Link>
-          ))}
-        </div>
       </section>
     </main>
   );
