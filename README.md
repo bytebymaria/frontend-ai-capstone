@@ -161,7 +161,7 @@ Create `.env.local` and add your Gemini API key as described above.
 npm run dev
 ```
 
-Open [https://frontend-ai-capstone-lyart.vercel.app/](Main Character Café — Live Demo) to explore the application.
+Explore the application: [Main Character Café — Live Demo](https://frontend-ai-capstone-lyart.vercel.app/)
 
 ## 🏗️ Production Build
 
